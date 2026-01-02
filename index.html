@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반전 매력(Gap Moe) 심층 진단</title>
+    <style>
+        /* 스타일은 이전과 동일한 다크 네온 테마 유지 */
+        body { background-color: #050505; color: #00ff41; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 600px; width: 100%; border: 1px solid #333; padding: 20px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); background: #000; }
+        .btn { background: transparent; border: 1px solid #00ff41; color: #00ff41; padding: 15px; margin: 10px 0; width: 100%; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #00ff41; color: #000; }
+        .hidden { display: none; }
+        .ad-container { margin-top: 30px; width: 100%; overflow: hidden; }
+        .warning { color: #ff0055; font-size: 0.8rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="start-screen">
+    <h1>[SYSTEM]<br>반전 매력 심층 진단</h1>
+    <p>여자는 '의외성'에 본능적으로 반응합니다.<br>당신의 반전 지수를 측정합니다.</p>
+    <button class="btn" onclick="startTest()">진단 시작 (Start)</button>
+</div>
+
+<div class="container hidden" id="question-screen">
+    <h3 id="q-text">질문 내용</h3>
+    <button class="btn" onclick="nextQuestion(1)">그렇다 (Yes)</button>
+    <button class="btn" onclick="nextQuestion(0)">아니다 (No)</button>
+    
+    <div class="ad-container">
+        <p style="font-size:12px; color:#555;">/// SYSTEM AD ///</p>
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script>
+            new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"100%","height":"140"});
+        </script>
+    </div>
+</div>
+
+<div class="container hidden" id="result-screen">
+    <h1>진단 결과</h1>
+    <h2 id="result-title"></h2>
+    <p id="result-desc"></p>
+    <div style="margin-top:20px; border-top:1px dashed #333; padding-top:20px;">
+        <button class="btn" onclick="location.reload()">다시 테스트하기</button>
+    </div>
+
+    <div class="ad-container">
+        <p style="font-size:12px; color:#555;">/// RECOMMENDED ///</p>
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script>
+            new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"100%","height":"140"});
+        </script>
+        <p style="font-size:11px; color:#555; margin-top:5px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    
+    <p class="warning">
+        [WARNING]<br>
+        본 결과는 재미를 위한 심리 테스트이며, 전문적인 의학적/심리적 진단이 아닙니다.<br>
+        결과는 상황에 따라 다르니 참고용으로만 즐겨주세요.
+    </p>
+</div>
+
+<script>
+    const questions = [
+        "Q1. 겉보기엔 '노는 남자' 같지만, 실제로는 술/담배를 즐기지 않나요?",
+        "Q2. 덩치가 크거나 인상이 강한 편인데, 요리나 바느질 등 섬세한 걸 잘하나요?",
+        "Q3. 평소엔 허당끼가 있지만, 본업(일/공부) 이야기만 나오면 눈빛이 변하나요?",
+        "Q4. 남들에겐 '칼답' 안 하지만, 그녀의 연락에는 5분 안에 답장하나요?",
+        "Q5. 무뚝뚝하다는 말을 듣지만, 길가의 강아지나 고양이를 보면 지나치지 못하나요?",
+        "Q6. 사투리나 거친 말투를 쓰지만, 결정적인 순간엔 예의 바른 표준어를 쓰나요?",
+        "Q7. 리더십이 강해 남을 이끄는 편이지만, 단 둘이 있을 땐 그녀에게 어리광을 피우나요?",
+        "Q8. 평소엔 짠돌이 같지만, 그녀를 위한 선물에는 돈을 아끼지 않나요?",
+        "Q9. 운동을 좋아해 활동적이지만, 의외로 독서나 영화 감상 같은 정적인 취미가 있나요?",
+        "Q10. 차가워 보이지만, 내 여자가 흘리는 사소한 말(식성 등)을 전부 기억하나요?"
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function startTest() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('question-screen').classList.remove('hidden');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        document.getElementById('q-text').innerText = questions[currentQ];
+    }
+
+    function nextQuestion(point) {
+        score += point;
+        currentQ++;
+        if (currentQ < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('question-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        
+        let title, desc;
+        if (score >= 8) {
+            title = "TYPE A: 치명적 갭모에 (Fatal Gap)";
+            desc = "당신은 존재 자체가 반전입니다. 여자는 당신의 이중적인 모습에 혼란스러워하다 결국 빠져듭니다.";
+        } else if (score >= 5) {
+            title = "TYPE B: 은근한 매력남 (Subtle Charm)";
+            desc = "반전 매력이 보일락 말락 합니다. 조금 더 과감하게 당신의 '다른 모습'을 노출하세요.";
+        } else {
+            title = "TYPE C: 투명한 유리남 (Glass Man)";
+            desc = "당신은 너무 솔직하고 예측 가능합니다. 신비감을 위해 의도적인 연출이 필요합니다.";
+        }
+        
+        document.getElementById('result-title').innerText = title;
+        document.getElementById('result-desc').innerText = desc;
+    }
+</script>
+</body>
+</html>
